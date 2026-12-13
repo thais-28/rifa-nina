@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Rifa da Nina — Escolha seu Número</title>
+  <title>Rifa — Escolha seu Número</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <style>
     :root {
       --bg: #faf7f2;
@@ -24,22 +25,17 @@
       --res-bd: #e5a93c;
       --res-tx: #8a5308;
 
-      --unav-bg: #f4f1ec;
-      --unav-bd: #d8cfc2;
-      --unav-tx: #7c7267;
+      --unav-bg: #fef2f2;
+      --unav-bd: #f87171;
+      --unav-tx: #991b1b;
 
       --whatsapp: #169c48;
       --whatsapp-hover: #12803b;
     }
 
-    * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
       padding-bottom: 48px;
     }
 
@@ -52,18 +48,14 @@
       vertical-align: -0.14em;
     }
 
-    .container {
+    .page-wrap {
       max-width: 720px;
-      margin: 0 auto;
-      padding: 18px 16px;
     }
 
-    header {
+    .pet-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 14px;
+      border-radius: 18px;
       box-shadow: 0 4px 16px rgba(35, 27, 21, 0.04);
     }
 
@@ -78,35 +70,20 @@
       border: 1px solid #f0d5bc;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.4rem;
-      letter-spacing: -0.015em;
     }
 
     .subtitle {
-      margin: 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-      font-size: 0.8rem;
-    }
-
-    .legend span {
+    .legend-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
+      gap: 5px;
+      padding: 4px 10px;
       border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
@@ -120,8 +97,6 @@
       border: 1px solid var(--res-bd);
       color: var(--res-tx);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
     }
 
     .reservation-banner.active { display: block; }
@@ -133,8 +108,7 @@
       color: #6d3f04;
       padding: 3px 9px;
       border-radius: 8px;
-      margin: 6px 0 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .wa-btn {
@@ -147,69 +121,63 @@
       background: var(--whatsapp);
       color: #ffffff;
       font-weight: 700;
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 12px;
-      margin-top: 8px;
-      font-size: 0.94rem;
-      transition: background-color 0.15s ease;
+      font-size: 0.92rem;
     }
 
-    .wa-btn:hover { background: var(--whatsapp-hover); }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+    .wa-btn:hover {
+      background: var(--whatsapp-hover);
+      color: #ffffff;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filter-btn, .refresh-btn {
+    .filter-btn.btn-pet-filter {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 8px 13px;
-      border-radius: 11px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      border-radius: 10px;
     }
 
-    .filter-btn:hover, .refresh-btn:hover {
+    .filter-btn.btn-pet-filter:hover,
+    .refresh-btn:hover {
       background: var(--accent-soft);
       border-color: #e2c2a3;
+      color: var(--text);
     }
 
-    .filter-btn.active {
+    .filter-btn.btn-pet-filter.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
     }
 
-    .grid {
+    .refresh-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    .num-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+      gap: 7px;
     }
 
     @media (min-width: 520px) {
-      .grid {
-        grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
-        gap: 10px;
+      .num-grid {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+        gap: 8px;
       }
     }
 
     .num-tile {
-      border-radius: 14px;
-      padding: 12px 6px;
+      border-radius: 12px;
+      padding: 8px 4px;
       text-align: center;
       border: 1.5px solid transparent;
       font-weight: 700;
@@ -218,39 +186,32 @@
       user-select: none;
     }
 
-    .num-tile:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
     .num-tile .num-label {
       display: block;
-      font-size: 1.04rem;
+      font-size: 0.95rem;
+      line-height: 1.15;
     }
 
     .num-tile .num-sub {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 0.7rem;
+      gap: 3px;
+      font-size: 0.64rem;
       font-weight: 600;
-      margin-top: 3px;
+      margin-top: 2px;
+      line-height: 1.1;
     }
 
     .num-tile.Livre {
       background: var(--free-bg);
       border-color: var(--free-bd);
       color: var(--free-tx);
-      box-shadow: 0 2px 6px rgba(52, 168, 116, 0.08);
     }
 
     .num-tile.Livre:hover {
       transform: translateY(-2px);
-      box-shadow: 0 5px 12px rgba(52, 168, 116, 0.16);
+      box-shadow: 0 4px 10px rgba(52, 168, 116, 0.15);
     }
 
     .num-tile.Livre:active {
@@ -270,17 +231,17 @@
       border-color: var(--unav-bd);
       color: var(--unav-tx);
       cursor: not-allowed;
-      opacity: 0.75;
+      opacity: 0.9;
     }
 
     .status-msg {
       text-align: center;
       color: var(--muted);
-      padding: 28px 12px;
-      font-size: 0.92rem;
+      padding: 26px 12px;
+      font-size: 0.9rem;
     }
 
-    .modal-backdrop {
+    .modal-backdrop-custom {
       position: fixed;
       inset: 0;
       background: rgba(35, 27, 21, 0.5);
@@ -288,55 +249,20 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 1050;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop-custom.open { display: flex; }
 
-    .modal {
+    .modal-card {
       width: 100%;
       max-width: 420px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 16px 36px rgba(35, 27, 21, 0.2);
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(35, 27, 21, 0.22);
     }
 
-    .modal h2 {
-      margin: 0 0 6px;
-      font-size: 1.18rem;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .field { margin-top: 13px; }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-
-    .field input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #d8cfc2;
-      border-radius: 11px;
-      font-size: 0.98rem;
-      color: var(--text);
-      background: #fffdfb;
-    }
-
-    .field input:focus {
-      border-color: var(--accent);
-      outline: none;
-    }
-
-    /* Honeypot invisível para humanos */
     .hp-field {
       position: absolute;
       left: -9999px;
@@ -346,48 +272,20 @@
       pointer-events: none;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn-cancel, .btn-confirm {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-cancel {
-      background: #f1ece4;
-      color: var(--text);
-    }
-
-    .btn-confirm {
+    .btn-pet-confirm {
       background: var(--accent);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-pet-confirm:hover:not(:disabled) {
+      background: var(--accent-dark);
       color: #ffffff;
     }
 
-    .btn-confirm:hover:not(:disabled) {
-      background: var(--accent-dark);
-    }
-
-    .btn-confirm:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
     .feedback {
-      margin-top: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #b91c1c;
       min-height: 18px;
     }
@@ -406,67 +304,67 @@
     </symbol>
   </svg>
 
-  <div class="container">
-    <header>
-      <div class="badge-pet">
+  <div class="container page-wrap py-3">
+    <header class="pet-card p-3 p-sm-4 mb-3">
+      <div class="badge-pet mb-2">
         <svg class="paw-icon" aria-hidden="true"><use href="#icon-paw"></use></svg>
         <span>Rifa Solidária</span>
       </div>
-      <h1>Escolha seu Número</h1>
-      <p class="subtitle">
+      <h1 class="h4 fw-bold mb-1">Escolha seu Número</h1>
+      <p class="subtitle mb-3">
         Toque em um número disponível para reservar por <strong>30 minutos</strong> e envie o comprovante pelo WhatsApp.
       </p>
-      <div class="legend">
-        <span class="dot-free">
+      <div class="d-flex flex-wrap gap-2">
+        <span class="legend-pill dot-free">
           <svg class="paw-icon" aria-hidden="true"><use href="#icon-paw"></use></svg>
           Disponível
         </span>
-        <span class="dot-res">Reservado</span>
-        <span class="dot-unav">Indisponível</span>
+        <span class="legend-pill dot-res">Reservado</span>
+        <span class="legend-pill dot-unav">Indisponível</span>
       </div>
     </header>
 
-    <div id="myReservationBox" class="reservation-banner" aria-live="polite">
+    <div id="myReservationBox" class="reservation-banner p-3 mb-3" aria-live="polite">
       <div><strong>Sua reserva ativa:</strong> Número <span id="resNumText"></span> — <span id="resNameText"></span></div>
-      <div class="timer-badge">Tempo restante: <span id="countdownText">30:00</span></div>
-      <div style="font-size: 0.85rem;">
+      <div class="timer-badge my-2">Tempo restante: <span id="countdownText">30:00</span></div>
+      <div class="small">
         Envie o comprovante para confirmar o número antes do tempo acabar:
       </div>
-      <a id="whatsappConfirmLink" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+      <a id="whatsappConfirmLink" class="wa-btn mt-2" href="#" target="_blank" rel="noopener noreferrer">
         Enviar comprovante no WhatsApp
       </a>
     </div>
 
-    <div class="toolbar">
-      <div class="filters" role="group" aria-label="Filtrar números">
-        <button class="filter-btn active" data-filter="ALL">Todos</button>
-        <button class="filter-btn" data-filter="Livre">Disponíveis</button>
-        <button class="filter-btn" data-filter="Reservado">Reservados</button>
-        <button class="filter-btn" data-filter="Indisponível">Indisponíveis</button>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <div class="d-flex flex-wrap gap-1" role="group" aria-label="Filtrar números">
+        <button class="btn filter-btn btn-pet-filter active" data-filter="ALL">Todos</button>
+        <button class="btn filter-btn btn-pet-filter" data-filter="Livre">Disponíveis</button>
+        <button class="btn filter-btn btn-pet-filter" data-filter="Reservado">Reservados</button>
+        <button class="btn filter-btn btn-pet-filter" data-filter="Indisponível">Indisponíveis</button>
       </div>
-      <button id="refreshBtn" class="refresh-btn" type="button">Atualizar</button>
+      <button id="refreshBtn" class="btn refresh-btn" type="button">Atualizar</button>
     </div>
 
-    <div id="grid" class="grid"></div>
+    <div id="grid" class="num-grid"></div>
     <div id="statusMsg" class="status-msg">Carregando números...</div>
   </div>
 
-  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <h2 id="modalTitle">
+  <div id="modalBackdrop" class="modal-backdrop-custom" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card p-4">
+      <h2 id="modalTitle" class="h5 fw-bold d-flex align-items-center gap-2 mb-1">
         <svg class="paw-icon" style="color: var(--accent);" aria-hidden="true"><use href="#icon-paw"></use></svg>
         <span>Reservar número <span id="modalNumLabel"></span></span>
       </h2>
-      <p class="subtitle">Você terá 30 minutos para enviar o comprovante e confirmar.</p>
+      <p class="subtitle mb-2">Você terá 30 minutos para enviar o comprovante e confirmar.</p>
 
       <form id="reserveForm" autocomplete="on">
-        <div class="field">
-          <label for="nomeInput">Seu nome completo</label>
-          <input id="nomeInput" name="nome" type="text" required maxlength="80" placeholder="Ex.: Ana Paula Souza" />
+        <div class="mt-3">
+          <label for="nomeInput" class="form-label fw-semibold small mb-1">Seu nome completo</label>
+          <input id="nomeInput" name="nome" type="text" class="form-control rounded-3" required maxlength="80" placeholder="Ex.: Ana Paula Souza" />
         </div>
-        <div class="field">
-          <label for="whatsappInput">Seu WhatsApp (com DDD)</label>
-          <input id="whatsappInput" name="whatsapp" type="tel" required inputmode="tel" maxlength="20" placeholder="Ex.: (11) 99999-9999" />
+        <div class="mt-3">
+          <label for="whatsappInput" class="form-label fw-semibold small mb-1">Seu WhatsApp (com DDD)</label>
+          <input id="whatsappInput" name="whatsapp" type="tel" class="form-control rounded-3" required inputmode="tel" maxlength="20" placeholder="Ex.: (11) 99999-9999" />
         </div>
 
         <!-- Campo honeypot anti-bot -->
@@ -475,10 +373,10 @@
           <input id="websiteInput" name="website" type="text" tabindex="-1" autocomplete="off" />
         </div>
 
-        <div id="modalFeedback" class="feedback"></div>
-        <div class="modal-actions">
-          <button type="button" id="cancelModalBtn" class="btn-cancel">Cancelar</button>
-          <button type="submit" id="confirmReserveBtn" class="btn-confirm">
+        <div id="modalFeedback" class="feedback mt-2"></div>
+        <div class="d-flex gap-2 mt-3">
+          <button type="button" id="cancelModalBtn" class="btn btn-light border flex-fill fw-bold rounded-3 py-2">Cancelar</button>
+          <button type="submit" id="confirmReserveBtn" class="btn btn-pet-confirm flex-fill rounded-3 py-2 d-inline-flex align-items-center justify-content-center gap-1">
             <svg class="paw-icon" aria-hidden="true"><use href="#icon-paw"></use></svg>
             <span>Reservar por 30 min</span>
           </button>
@@ -487,6 +385,7 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbyLroMBOLQbq70ztOo5ylNIwZI2cDIJo6C8-5ab-AkKz5oazrqXUFP5VXvSxiCr6RPJnw/exec',
