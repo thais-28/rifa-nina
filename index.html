@@ -825,7 +825,7 @@
     .pay-total.show { display: block; }
     .pay-total strong { color: var(--brand-dark); font-size: 1.05rem; }
 
-    .pay-info { width: 100%; display: grid, gap: 8px; }
+    .pay-info { width: 100%; display: grid; gap: 8px; }
 
     .pay-row {
       display: flex;
@@ -1010,7 +1010,7 @@
     </section>
 
     <!-- Caixa de reserva ativada — Sem QR Code, apenas Chave Pix -->
-    <div id="myReservationBox" class="reservation-banner" aria-live="polite">
+    <div id="myReservationBox" class="reservation-banner" aria-live="polite" tabindex="-1">
       <div class="rb-kicker">Reserva feita</div>
       <div class="rb-title"><strong>Seus números:</strong> <span id="resNumText"></span> — <span id="resNameText"></span></div>
       <div class="timer-badge">Tempo restante: <span id="countdownText">30:00</span></div>
@@ -1182,7 +1182,6 @@
       const orgPhone = sanitizeOrganizerPhone(CONFIG.ORGANIZER_WHATSAPP);
       if (!orgPhone) return '#';
       const plural = numeros.length > 1;
-      const valor = total > 0 ? ` no valor de ${formatBRL(total)}` : '';
       const reservaDate = reservedAt instanceof Date && !isNaN(reservedAt.getTime())
         ? reservedAt
         : new Date();
@@ -1192,7 +1191,7 @@
         hour: '2-digit',
         minute: '2-digit'
       });
-      const msg = `Rifa 3 prêmios\nOlá! Reservei ${plural ? 'os números' : 'o número'} ${numeros.join(', ')} em nome de ${nome}\nRealizei o pagamento via Pix${valor}.\nReserva realizada em ${dataReserva} às ${horaReserva}.\nSegue meu comprovante para confirmação.`;
+      const msg = `Rifa 3 prêmios\nOlá! Reservei ${plural ? 'os números' : 'o número'} ${numeros.join(', ')} em nome de ${nome}${total > 0 ? `\nValor da reserva: ${formatBRL(total)}.` : ''}\nReserva realizada em ${dataReserva} às ${horaReserva}.\nVou enviar o comprovante para confirmação.`;
       return `https://wa.me/${orgPhone}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1507,7 +1506,9 @@
         }
 
         const reservedNums = (Array.isArray(data.numeros) && data.numeros.length > 0 ? data.numeros : nums).map(String);
-        const expiresAt = data.expiresAt;
+        const expiresAt = data.expiresAt
+          ? data.expiresAt
+          : new Date(Date.now() + (30 * 60 * 1000)).toISOString();
         const nomeFinal = data.nome ?? nome;
 
         const merged = loadMyReservations().filter((r) => !reservedNums.includes(String(r.numero)));
@@ -1536,7 +1537,11 @@
         }
 
         await loadNumbers({ clearSelection: true });
+        if (location.hash !== '#myReservationBox') {
+          history.replaceState(null, '', '#myReservationBox');
+        }
         myReservationBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        myReservationBox.focus({ preventScroll: true });
       } catch (err) {
         modalFeedback.textContent = 'Erro de conexão ao tentar reservar.';
       } finally {
@@ -1572,6 +1577,7 @@
 
     refreshBtn.addEventListener('click', () => loadNumbers({ clearSelection: true }));
 
+    setInterval(renderMyReservation, 1000);
     setInterval(() => loadNumbers(), 30000);
 
     document.getElementById('drawDateText').textContent = CONFIG.DRAW_DATE;
