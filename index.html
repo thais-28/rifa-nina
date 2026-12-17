@@ -1373,10 +1373,12 @@
     }
 
     function renderGrid() {
-      const filtered = allItems.filter((item) => {
-        if (activeFilter === 'ALL') return true;
-        return item.status === activeFilter;
-      });
+      const filtered = allItems
+        .filter((item) => {
+          if (activeFilter === 'ALL') return true;
+          return item.status === activeFilter;
+        })
+        .sort((a, b) => Number(a.numero) - Number(b.numero));
 
       gridEl.replaceChildren();
 
