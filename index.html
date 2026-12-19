@@ -962,7 +962,7 @@
           <span class="step-num">1</span>
           <div class="step-text">
             <strong>Escolha seus números</strong>
-            <span>Selecione até 5 números disponíveis (verdes).</span>
+            <span>Selecione quantos números disponíveis (verdes) quiser.</span>
           </div>
         </li>
         <li>
@@ -1136,7 +1136,6 @@
       API_URL: 'https://script.google.com/macros/s/AKfycbyLroMBOLQbq70ztOo5ylNIwZI2cDIJo6C8-5ab-AkKz5oazrqXUFP5VXvSxiCr6RPJnw/exec',
       ORGANIZER_WHATSAPP: '5511987194156',
       STORAGE_KEY: 'rifa_minhas_reservas_v1',
-      MAX_PER_TIME: 5,
       DRAW_DATE: '16/01/2027',
 
       // Pix
@@ -1315,10 +1314,6 @@
       if (selected.has(numero)) {
         selected.delete(numero);
       } else {
-        if (selected.size >= CONFIG.MAX_PER_TIME) {
-          showToast(`Selecione até ${CONFIG.MAX_PER_TIME} números disponíveis.`);
-          return;
-        }
         selected.add(numero);
       }
       renderGrid();
@@ -1332,7 +1327,7 @@
         return;
       }
       document.getElementById('selectCount').textContent =
-        `${nums.length} ${nums.length === 1 ? 'número selecionado' : 'números selecionados'} (máx. ${CONFIG.MAX_PER_TIME})`;
+        `${nums.length} ${nums.length === 1 ? 'número selecionado' : 'números selecionados'}`;
       document.getElementById('selectList').textContent = nums.join(', ');
       selectBar.classList.add('active');
     }
@@ -1483,11 +1478,6 @@
       e.preventDefault();
       const nums = sortNumbers(selected);
       if (nums.length === 0) return;
-
-      if (nums.length > CONFIG.MAX_PER_TIME) {
-        modalFeedback.textContent = `O limite é de ${CONFIG.MAX_PER_TIME} números por vez.`;
-        return;
-      }
 
       if (websiteInput.value.trim() !== '') {
         modalFeedback.textContent = 'Não foi possível concluir a reserva.';
